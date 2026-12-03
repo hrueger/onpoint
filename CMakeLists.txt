@@ -66,6 +66,10 @@ FetchContent_MakeAvailable(libmvrgdtf)
 # ── RtMidi (MIDI input support) ───────────────────────────────────────────────
 set(RTMIDI_BUILD_TESTING  OFF CACHE BOOL "" FORCE)
 set(RTMIDI_API_JACK       OFF CACHE BOOL "" FORCE)
+# rtmidi defaults to a shared library. On Windows the DLL ends up in
+# _deps/rtmidi-build/<config>/ instead of next to onpoint.exe, so neither
+# windeployqt nor the installer picks it up (issue #7). Link it statically.
+set(RTMIDI_BUILD_STATIC_LIBS ON  CACHE BOOL "" FORCE)
 FetchContent_Declare(
     rtmidi
     GIT_REPOSITORY https://github.com/thestk/rtmidi.git
